@@ -54,6 +54,8 @@ def add_signal(name, signal):
     st.session_state.signals[name] = signal
     st.session_state.selected_signals.append(name)
 
+    # print(f"Added signals: {st.session_state.selected_signals}")
+
     return name
 
 

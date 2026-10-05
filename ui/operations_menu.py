@@ -95,7 +95,7 @@ def render_operations_menu():
             if menu in OPERATIONS:
                 operations = list(OPERATIONS[menu].keys())
 
-                operation = st.radio(
+                operation = st.selectbox(
                     "Operation",
                     options=operations,
                     key=f"operations_{menu}",

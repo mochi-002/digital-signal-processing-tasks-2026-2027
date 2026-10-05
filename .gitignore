@@ -2,3 +2,4 @@
 .venv/
 Notes/
 data/
+ui/__pycache__/
