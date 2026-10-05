@@ -41,8 +41,13 @@ def init_state():
         st.session_state.uploader_key = 0
 
 
-def add_signal(name, signal):
-    """Add a new signal to the session state, ensuring it has a unique name."""
+def add_signal(name, signal, selected=True):
+    """
+    Add a signal to the session state with a unique name.
+
+    If the given name already exists, a number is added to the name
+    to make it unique.
+    """
     original_name = name
     counter = 2
 
@@ -50,9 +55,10 @@ def add_signal(name, signal):
         name = f"{original_name}_{counter}"
         counter += 1
 
-    signal["name"] = name
+    signal.name = name
     st.session_state.signals[name] = signal
-    st.session_state.selected_signals.append(name)
+    if selected:
+        st.session_state.selected_signals.append(name)
 
     # print(f"Added signals: {st.session_state.selected_signals}")
 
