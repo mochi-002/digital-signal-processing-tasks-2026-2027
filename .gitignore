@@ -1,0 +1,5 @@
+.vscode/
+.venv/
+Notes/
+data/
+ui/__pycache__/
