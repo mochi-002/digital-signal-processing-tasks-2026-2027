@@ -1,5 +1,13 @@
 .vscode/
 .venv/
+
 Notes/
-data/
+
 ui/__pycache__/
+
+core/__pycache__/
+core/helpers/__pycache__/
+core/operations/__pycache__/
+
+Changes.md
+tests/

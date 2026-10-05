@@ -13,20 +13,7 @@ import os
 import streamlit as st
 
 from ui.state import add_signal, remove_signals
-
-# TODO: Import the real parser when it's implemented
-
-
-def parse_signal(content, name):
-    # Temporary parser
-    # Replace this with the real parser later
-    if not content.strip():
-        raise ValueError("The file is empty.")
-
-    return {
-        "name": name,
-        "content": content,
-    }
+from core.signal_io import read_signal_from_text
 
 
 def request_remove():
@@ -56,7 +43,7 @@ def render_sidebar():
 
         uploaded_files = st.file_uploader(
             "Upload signal files",
-            type=["txt", "csv"],
+            type=["txt"],
             accept_multiple_files=True,
             key=f"signal_uploader_{st.session_state.uploader_key}",
         )
@@ -70,17 +57,14 @@ def render_sidebar():
 
                     signal_name = os.path.splitext(uploaded_file.name)[0]
 
-                    signal = parse_signal(
-                        content,
-                        signal_name,
-                    )
+                    signal = read_signal_from_text(content, signal_name)
 
                     add_signal(
                         signal_name,
                         signal,
                     )
 
-                except Exception as error:
+                except ValueError as error:
                     st.session_state.upload_errors.append(
                         f"Error processing {uploaded_file.name}: {error}"
                     )

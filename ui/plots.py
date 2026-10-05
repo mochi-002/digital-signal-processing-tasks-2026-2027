@@ -1,23 +1,43 @@
 """
-Signal Plots
-- Builds the figure that shows the selected signals, it does not draw on the page itself.
-- Receives signals and returns a figure, it does not know where the signals came from.
-- Every signal is drawn on the same axes with its own color and a legend entry,
-  so two or more signals can be compared at the same time.
-- Responsible for:
-    - The continuous view (points connected by a line)
-    - The discrete view (a stem for each sample)
-    - Titles, axis labels, grid and legend
+Signal Plotting
+- Responsible for creating continuous and discrete signal plots.
+- Does not modify signals or session state.
+- Returns Matplotlib Figure objects that can be displayed by Streamlit.
 """
 
+import numpy as np
 import matplotlib.pyplot as plt
+import streamlit as st
 
 
-def create_continuous_plot(signals):
-    # TODO: Implement continuous plot creation
-    pass
+def signal_representation(signals):
+    """
+    Display discrete and continuous representations of the given signals.
+    """
+    fig, ax = plt.subplots(2, 1, figsize=(10, 10))
 
+    for signal in signals:
+        x = np.array(signal.indices)
+        y = np.array(signal.values)
 
-def create_discrete_plot(signals):
-    # TODO: Implement discrete plot creation
-    pass
+        # Discrete Representation
+        ax[0].stem(x, y, label=signal.name)
+
+        # Continuous Representation
+        ax[1].plot(x, y, label=signal.name)
+
+    ax[0].set_title("Discrete Signal Representation")
+    ax[0].set_xlabel("X")
+    ax[0].set_ylabel("Y")
+    ax[0].grid(True)
+    ax[0].legend()
+
+    ax[1].axhline(0, linewidth=1)
+    ax[1].set_title("Analog Signal Representation")
+    ax[1].set_xlabel("X")
+    ax[1].set_ylabel("Y")
+    ax[1].grid(True)
+    ax[1].legend()
+
+    plt.tight_layout()
+    st.pyplot(fig)
