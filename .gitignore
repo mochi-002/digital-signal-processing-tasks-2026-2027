@@ -9,5 +9,6 @@ core/__pycache__/
 core/helpers/__pycache__/
 core/operations/__pycache__/
 
-Changes.md
+helpers/__pycache__/
+
 tests/

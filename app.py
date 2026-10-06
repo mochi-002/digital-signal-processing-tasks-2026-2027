@@ -1,44 +1,38 @@
 """
 Main Page
-- The entry point of the application, started with: streamlit run app.py
-- Streamlit runs this file from top to bottom on every interaction.
-- It contains no application logic of its own, it only connects the UI parts.
+- Entry point of the application: streamlit run app.py.
+- Streamlit reruns this file from top to bottom on every interaction.
+- Connects the application components without containing application logic.
 - Responsible for:
     - Page configuration
-    - Showing the application title
-    - Initializing the shared session state
+    - Initializing shared session state
     - Rendering the sidebar
     - Rendering the operations menu
+    - Rendering the selected signals
 """
 
 import streamlit as st
 
-from ui.sidebar import render_sidebar
-from ui.operations_menu import render_operations_menu
-from ui.state import init_state
-from ui.plots import signal_representation
-from core.helpers.debug import render_debuger
+import helpers.session as session
+import ui.operations_menu as operations_menu
+import ui.sidebar as sidebar
+from ui.plots import render_signal
 
 DEBUGGING_MODE = False
 
-# st.set_page_config(
-#     page_title="DSP Framework",
-#     layout="wide",
-# )
+st.set_page_config(
+    page_title="DSP Framework",
+    layout="wide",
+)
 
-init_state()
+session.init_session_state()
 
-render_sidebar()
-render_operations_menu()
-
+sidebar.render_sidebar()
+operations_menu.render_operations_menu()
 
 if DEBUGGING_MODE:
-    render_debuger()
-else:
-    selected_signals = [
-        st.session_state.signals[name]
-        for name in st.session_state.selected_signals
-        if name in st.session_state.signals
-    ]
+    from ui.debug import render_debugger
 
-    signal_representation(selected_signals)
+    render_debugger()
+else:
+    render_signal(session.get_selected_signals())
