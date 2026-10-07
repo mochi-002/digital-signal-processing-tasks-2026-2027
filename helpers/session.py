@@ -35,6 +35,9 @@ def init_session_state():
     if "uploader_key" not in st.session_state:
         st.session_state.uploader_key = 0
 
+    if "display_mode" not in st.session_state:
+        st.session_state.display_mode = "Overlay"
+
 
 # Getters
 def get_signals():
@@ -81,6 +84,11 @@ def get_state_value(key):
     return st.session_state[key]
 
 
+def get_display_mode():
+    """Return the current display mode."""
+    return st.session_state.display_mode
+
+
 # Setters
 def set_selected_signal_names(names):
     """Replace the currently selected signal names."""
@@ -105,6 +113,11 @@ def increment_uploader_key():
 def set_operation_error(error):
     """Set the current operation error."""
     st.session_state.operation_error = error
+
+
+def set_display_mode(mode):
+    """Set the current display mode."""
+    st.session_state.display_mode = mode
 
 
 # Signal Management
@@ -138,6 +151,15 @@ def remove_signals(names):
     st.session_state.selected_signals = [
         name for name in st.session_state.selected_signals if name not in names
     ]
+
+
+def add_selected_signals(signals):
+    """Add signals to the current selection."""
+    names = [signal.name for signal in signals]
+
+    st.session_state.selected_signals.extend(
+        name for name in names if name not in st.session_state.selected_signals
+    )
 
 
 # Removal Flow

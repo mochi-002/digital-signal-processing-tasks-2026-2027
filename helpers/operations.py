@@ -89,8 +89,8 @@ def apply_operation(menu, operation):
             signal,
             select=False,
         )
-
-    session.set_selected_signals(result)
+    session.add_selected_signals(result)
+    session.set_display_mode("Multi-Compare")
 
 
 def validate_signal_count(signals, required):

@@ -48,7 +48,7 @@ def read_signal(text, name=None):
     )
 
 
-def file_reader(file_path):
+def read_signal_from_file(file_path):
     with open(file_path, "r") as file:
         text = file.read()
 
