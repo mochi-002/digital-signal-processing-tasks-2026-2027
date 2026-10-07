@@ -57,13 +57,13 @@
 
 ### 6. Two Signals at the Same Time
 
-- [ ] Can select/load **two signals simultaneously**.
-- [ ] Both signals are visible at the same time.
-- [ ] Their representations are distinguishable.
-- [ ] Continuous representation works for both signals.
-- [ ] Discrete representation works for both signals.
-- [ ] Legends/names clearly identify each signal.
-- [ ] Displaying two signals does not break the single-signal case.
+- [x] Can select/load **two signals simultaneously**.
+- [x] Both signals are visible at the same time.
+- [x] Their representations are distinguishable.
+- [x] Continuous representation works for both signals.
+- [x] Discrete representation works for both signals.
+- [x] Legends/names clearly identify each signal.
+- [x] Displaying two signals does not break the single-signal case.
 
 ### 7. UI / Framework
 
@@ -85,9 +85,9 @@
 - [x] Multiplication with a fraction works.
 - [x] Multiplication with `-1` works.
 - [x] Signal loading from `.txt` works.
-- [ ] Single-signal display works.
-- [ ] Two-signal display works.
-- [ ] Tests pass successfully.
+- [x] Single-signal display works.
+- [x] Two-signal display works.
+- [x] Tests pass successfully.
 
 ### 10. Git / GitHub Before Submission
 
