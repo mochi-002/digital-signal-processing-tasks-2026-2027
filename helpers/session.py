@@ -155,11 +155,11 @@ def remove_signals(names):
 
 def add_selected_signals(signals):
     """Add signals to the current selection."""
-    names = [signal.name for signal in signals]
+    selected = get_selected_signal_names()
 
-    st.session_state.selected_signals.extend(
-        name for name in names if name not in st.session_state.selected_signals
-    )
+    new_names = [signal.name for signal in signals if signal.name not in selected]
+
+    st.session_state.selected_signals = selected + new_names
 
 
 # Removal Flow

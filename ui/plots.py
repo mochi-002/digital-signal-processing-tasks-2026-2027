@@ -68,7 +68,7 @@ def render_overlay(signals):
 
     discrete_ax.set_title("Discrete Signal Representation")
     discrete_ax.set_xlabel("X")
-    discrete_ax.set_ylabel("Y")
+    discrete_ax.set_ylabel("X[n]")
     discrete_ax.grid(True)
 
     if discrete_ax.lines or discrete_ax.collections:
@@ -106,7 +106,7 @@ def render_comparison(signals):
         discrete_ax.stem(x, y)
         discrete_ax.set_title(f"{signal.name} - Discrete")
         discrete_ax.set_xlabel("X")
-        discrete_ax.set_ylabel("Y")
+        discrete_ax.set_ylabel("X[n]")
         discrete_ax.grid(True)
 
         continuous_ax.plot(x, y)
@@ -151,7 +151,7 @@ def render_multi_comparison(signals, representation):
             discrete_ax.stem(x, y)
             discrete_ax.set_title(f"{signal.name} - Discrete")
             discrete_ax.set_xlabel("X")
-            discrete_ax.set_ylabel("Y")
+            discrete_ax.set_ylabel("X[n]")
             discrete_ax.grid(True)
 
             column += 1
