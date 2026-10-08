@@ -3,7 +3,7 @@
 from core.signal import Signal
 
 
-def read_signal_from_text(text, name=None):
+def read_signal(text, name=None):
     """
     Read a signal from a text and return its samples.
     Streamlit send the uploadde files as texts not file
@@ -50,11 +50,11 @@ def read_signal_from_text(text, name=None):
 
 def read_signal_from_file(file_path):
     with open(file_path, "r") as file:
-        text = file.read
+        text = file.read()
 
     name = file_path.split("/")[-1]
 
-    return read_signal_from_text(text, name)
+    return read_signal(text, name)
 
 
 # def read_signal_from_file(file_path):
@@ -81,7 +81,7 @@ def read_signal_from_file(file_path):
 #     )
 
 
-def write_signal_to_file(signal, file_path):
+def write_signal(signal, file_path):
     """Write a signal to a file."""
     with open(file_path, "w") as file:
         file.write(f"{signal.signal_type}\n")
