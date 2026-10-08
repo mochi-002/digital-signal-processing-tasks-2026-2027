@@ -32,6 +32,12 @@ def add_signals(signals):
     )
 
 
+def subtract_signals(signals):
+    # TODO: Make Required Functions
+    """Subtract signals in order, sample by sample."""
+    pass
+
+
 def multiply_signal(signal, constant):
     """Multiply a signal by a constant."""
     # Keep each sample's index unchanged and multiply its value by the constant.
@@ -43,3 +49,21 @@ def multiply_signal(signal, constant):
         is_periodic=signal.is_periodic,
         samples=result,
     )
+
+
+def square_signal(signal):
+    # TODO: Make Required Functions
+    """Square every sample of a signal."""
+    pass
+
+
+def normalize_signal(signal):
+    # TODO: Make Required Functions
+    """Normalize a signal to the selected range."""
+    pass
+
+
+def accumulate_signal(signal):
+    # TODO: Make Required Functions
+    """Calculate the cumulative sum of a signal."""
+    pass

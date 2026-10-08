@@ -14,6 +14,11 @@ OPERATIONS = {
             "signal_count": -2,
             "parameters": [],
         },
+        "Subtraction": {
+            "function": arithmetic.subtract_signals,
+            "signal_count": -2,
+            "parameters": [],
+        },
         "Multiplication": {
             "function": arithmetic.multiply_signal,
             "signal_count": 1,
@@ -25,6 +30,32 @@ OPERATIONS = {
                     "default": 1.0,
                 },
             ],
+        },
+        "Squaring": {
+            "function": arithmetic.square_signal,
+            "signal_count": 1,
+            "parameters": [],
+        },
+        "Normalization": {
+            "function": arithmetic.normalize_signal,
+            "signal_count": 1,
+            "parameters": [
+                {
+                    "name": "normalization_range",
+                    "label": "Normalization Range",
+                    "type": "select",
+                    "options": {
+                        "[-1, 1]": "minus_one_to_one",
+                        "[0, 1]": "zero_to_one",
+                    },
+                    "default": "minus_one_to_one",
+                },
+            ],
+        },
+        "Accumulation": {
+            "function": arithmetic.accumulate_signal,
+            "signal_count": 1,
+            "parameters": [],
         },
     },
 }
