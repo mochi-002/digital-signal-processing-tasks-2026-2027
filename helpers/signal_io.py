@@ -23,8 +23,6 @@ def read_signal(text, name=None):
             "and number of samples must be integers."
         )
 
-    sample_lines = lines[3:]
-
     samples = []
 
     for i in range(3, 3 + number_of_samples):
@@ -43,7 +41,7 @@ def read_signal(text, name=None):
     return Signal(
         name=name,
         signal_type=signal_type,
-        is_periodic=bool(periodic),
+        is_periodic=periodic,
         samples=samples,
     )
 
@@ -57,35 +55,15 @@ def read_signal_from_file(file_path):
     return read_signal(text, name)
 
 
-# def read_signal_from_file(file_path):
-#     """Read a signal from a file and return its samples."""
-#     file_lines = []
-#     samples = []
+def signal_to_text(signal):
+    """Convert a Signal object to the required text file format."""
+    lines = [
+        str(signal.signal_type),
+        str(signal.is_periodic),
+        str(len(signal.samples)),
+    ]
 
-#     with open(file_path, "r") as file:
-#         for line in file.readlines():
-#             file_lines.append(line)
+    for index, value in signal.samples:
+        lines.append(f"{index} {value}")
 
-#         signal_type = int(file_lines[0])
-#         periodic = int(file_lines[1])
-#         number_of_samples = int(file_lines[2])
-
-#         for i in range(3, 3 + number_of_samples):
-#             samples.append(tuple(map(float, file_lines[i].split())))
-
-#     return Signal(
-#         name=file_path.split("/")[-1].split(".")[0],
-#         signal_type=signal_type,
-#         is_periodic=bool(periodic),
-#         samples=samples,
-#     )
-
-
-def write_signal(signal, file_path):
-    """Write a signal to a file."""
-    with open(file_path, "w") as file:
-        file.write(f"{signal.signal_type}\n")
-        file.write(f"{int(signal.is_periodic)}\n")
-        file.write(f"{signal.number_of_samples}\n")
-        for sample in signal.samples:
-            file.write(f"{sample[0]} {sample[1]}\n")
+    return "\n".join(lines) + "\n"

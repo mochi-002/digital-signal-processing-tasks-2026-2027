@@ -4,7 +4,7 @@ Helpers for processing uploaded signal files.
 
 import os
 
-import core.signal_io as signal_io
+import helpers.signal_io as signal_io
 import helpers.session as session
 
 

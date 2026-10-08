@@ -20,7 +20,7 @@ class Signal:
         is_periodic=False,
     ):
         self.name = name
-        self.signal_type = signal_type 
+        self.signal_type = signal_type
         self.is_periodic = is_periodic
         self.samples = samples
 

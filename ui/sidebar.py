@@ -12,6 +12,7 @@ import streamlit as st
 
 import helpers.session as session
 import helpers.upload as upload
+import helpers.signal_io as signal_io
 
 
 def render_sidebar():
@@ -33,6 +34,8 @@ def render_sidebar():
         render_signal_removal()
 
         render_upload_errors()
+
+        render_download()
 
         return selected_signals
 
@@ -81,8 +84,9 @@ def render_signal_removal():
 
     if selected_signals:
         st.button(
-            "Remove Selected",
+            "Remove Selected Signals",
             on_click=session.request_remove_signals,
+            width="stretch",
         )
 
     pending_removal = session.get_pending_removal()
@@ -126,4 +130,24 @@ def render_upload_errors():
         width="stretch",
         on_click=session.set_upload_errors,
         args=([],),
+    )
+
+
+def render_download():
+    """Render a download button for the selected signal."""
+    selected_names = session.get_selected_signal_names()
+
+    if len(selected_names) != 1:
+        st.caption("Select exactly one signal to download.")
+        return
+
+    signal = session.get_signals()[selected_names[0]]
+    content = signal_io.signal_to_text(signal)
+
+    st.download_button(
+        label="Download Selected Signal",
+        data=content,
+        file_name=f"{signal.name}.txt",
+        mime="text/plain",
+        width="stretch",
     )
