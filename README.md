@@ -1,60 +1,79 @@
-# Digital Signal Processing (DSP) — Task Rules
+# Digital Signal Processing (DSP)
 
-> Read this before starting any task. Every team member is responsible for following these rules.
+A Python project for the weekly DSP tasks. It has two parts:
+
+- **An interactive app** (`app.py` + `ui/`) for loading signals, applying operations and plotting the results.
+- **Per-task notebooks** (`tests/`) that run each operation and check it against the expected output files provided by the TAs.
+
+> Course rules, grading and late policy: see [REQUIREMENTS.md](REQUIREMENTS.md).
 
 ---
 
-## 1. Teams
+## Project Structure
 
-|Item|Rule|
+| Path | Description |
 |---|---|
-|Team size|**2 members**|
-|Formation|Both members must be from the **same department** and the **same section**|
+| `app.py` | Entry point of the app. |
+| `core/` | The core logic, independent of the UI. `signal.py` defines the `Signal` class (`.indices`, `.values`), and `operations/` holds the signal operations (e.g. `arithmetic.py` for addition and multiplication). |
+| `helpers/` | Supporting code: reading signal files (`signal_io.py`), handling uploads (`upload.py`), app session state (`session.py`), running operations from the app (`operations.py`) and test utilities (`test_helper.py`). |
+| `ui/` | The app interface: sidebar, operations menu, plots and a debug view. |
+| `data/` | Sample signal files for trying the app. |
+| `tasks/` | Material for each task in its own folder (`Task no.N/`): the task description, `inputs/`, `expected_outputs/` from the TAs, and `test_functions/` provided by the TAs. `instructions.md` holds the general instructions. |
+| `tests/` | One notebook per task (`task_1.ipynb`, `task_2.ipynb`) that runs the operations and checks them against the expected outputs. |
+| `requirements.txt` | Python dependencies. |
+| `REQUIREMENTS.md` | Course rules, grading and late policy. |
 
 ---
 
-## 2. Tasks & Grading
+## Setup
 
-|Item|Details|
-|---|---|
-|Number of tasks|**10 tasks**|
-|Grade per task|Each task is graded out of **10**|
-|Final grade|The total is **scaled** at the end|
-
----
-
-## 3. Submission
-
-- Submission is **weekly**.
-- The deadline is **the section's meeting time**.
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
 
 ---
 
-## 4. Late Policy
+## Run the App
 
-|Submission status|Grade received|
-|---|---|
-|On time|**100%**|
-|Late by **1 week**|**70%** of the task grade|
-|Late by **2 weeks or more** (before the midterm)|**50%** of the task grade|
-|Task from before the midterm submitted **after** the midterm|**0%** (not allowed)|
-
-> ⚠️ Any task from the pre-midterm period must be submitted **before the midterm**, otherwise it receives zero.
+```bash
+streamlit run app.py
+```
 
 ---
 
-## 5. Quick Checklist
+## Run the Task Notebooks
 
-- [x] Team of 2 from the **same department and section**
-- [ ] Tracking progress on all 10 tasks to avoid late penalties
-	- [ ] Task no.1
-	- [ ] Task no.2
-	- [ ] Task no.3
-	- [ ] Task no.4
-	- [ ] Task no.5
-	- [ ] Task no.6
-	- [ ] Task no.7
-	- [ ] Task no.8
-	- [ ] Task no.9
-	- [ ] Task no.10
+Open a notebook from `tests/` and select the `.venv` kernel. Each notebook follows the same flow:
 
+1. **Setup**: add the project root to `sys.path` and import `helpers` and `core`.
+2. **Constants**: paths to the task's inputs and expected outputs.
+3. **Load signals**: read the input files into signal objects.
+4. **Prepare signals**: apply the operations being tested.
+5. **Tests**: compare each result with its expected file.
+
+Example:
+
+```python
+result = arithmetic_operations.add_signals([signal_1, signal_2])
+
+SignalSamplesAreEqual(
+    "Signal1 + Signal2",
+    os.path.join(EXPECTED_DIR, "Signal1+signal2.txt"),
+    result.indices,
+    result.values,
+)
+```
+
+A passing test prints `<name> Test case passed successfully`. A failing one says whether the length, indices or values differ.
+
+---
+
+## Task Status
+
+| Task | Description | Status |
+|---|---|---|
+| 1 | Signal addition and multiplication by a constant | Done |
+| 2 | Subtraction, squaring, accumulation, normalization, quantization | In progress |
+| 3 to 10 | | Pending |
