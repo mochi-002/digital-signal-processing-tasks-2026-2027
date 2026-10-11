@@ -35,8 +35,22 @@ def add_signals(signals):
 def subtract_signals(signals):
     # TODO: Make Required Functions
     """Subtract signals in order, sample by sample."""
-    pass
+    if len(signals) < 2:
+        raise ValueError("At least two signals are required for subtraction.")
+        return None
+    result_subtraction = np.array([sample[1] for sample in signals[0]])
+    for signal in signals[1:]:
+            result_subtraction = result_subtraction - np.array([sample[1] for sample in signal])
+    index = np.array([sample[0] for sample in signals[0]])
 
+    samples = np.column_stack((index, result_subtraction)).tolist()
+
+    return Signal(
+        name=" - ".join(signal.name for signal in signals),
+        signal_type=signals[0].signal_type,
+        is_periodic=signals[0].is_periodic,
+        samples=samples,
+    )
 
 def multiply_signal(signal, constant):
     """Multiply a signal by a constant."""
@@ -54,16 +68,37 @@ def multiply_signal(signal, constant):
 def square_signal(signal):
     # TODO: Make Required Functions
     """Square every sample of a signal."""
-    pass
+    squared_sig = [(s[0] , s[1]**2) for s in signal]
+    return squared_sig
 
-
-def normalize_signal(signal):
+def normalize_signal(signal , type_of_normalization):
     # TODO: Make Required Functions
     """Normalize a signal to the selected range."""
-    pass
+    y_value = np.array([sample[1] for sample in signal])
+    y_min = np.min(y_value)
+    y_max = np.max(y_value)
 
+    if type_of_normalization == '-1 to 1':
+        result_normalization = 2 * (y_value - y_min) / (y_max-y_min) - 1
 
+    else:
+        result_normalization = (y_value - y_min) / (y_max - y_min)
+    index = np.array([sample[0] for sample in signal[0]])
+    
+    samples = np.column_stack((index, result_normalization)).tolist()
+   
+    return samples
+    
 def accumulate_signal(signal):
     # TODO: Make Required Functions
     """Calculate the cumulative sum of a signal."""
-    pass
+    
+    y_values = np.array([sample[1] for sample in signal])
+    result_accumulation = np.cumsum(y_values)
+    index = np.array([sample[0] for sample in signal[0]])
+    
+    samples = np.column_stack((index, result_accumulation)).tolist()
+
+    return samples
+
+
