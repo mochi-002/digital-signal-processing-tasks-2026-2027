@@ -38,6 +38,9 @@ def init_session_state():
     if "display_mode" not in st.session_state:
         st.session_state.display_mode = "Overlay"
 
+    if "quantization_result" not in st.session_state:
+        st.session_state.quantization_result = None
+
 
 # Getters
 def get_signals():
@@ -89,6 +92,11 @@ def get_display_mode():
     return st.session_state.display_mode
 
 
+def get_quantization_result():
+    """Return the last quantization result."""
+    return st.session_state.quantization_result
+
+
 # Setters
 def set_selected_signal_names(names):
     """Replace the currently selected signal names."""
@@ -118,6 +126,11 @@ def set_operation_error(error):
 def set_display_mode(mode):
     """Set the current display mode."""
     st.session_state.display_mode = mode
+
+
+def set_quantization_result(result):
+    """Store the last quantization result."""
+    st.session_state.quantization_result = result
 
 
 # Signal Management

@@ -3,7 +3,7 @@ Helpers for managing and applying signal operations.
 """
 
 import core.operations.arithmetic as arithmetic
-
+import core.operations.quantization as quantization
 import helpers.session as session
 
 OPERATIONS = {
@@ -44,11 +44,8 @@ OPERATIONS = {
                     "name": "normalization_range",
                     "label": "Normalization Range",
                     "type": "select",
-                    "options": {
-                        "[-1, 1]": "minus_one_to_one",
-                        "[0, 1]": "zero_to_one",
-                    },
-                    "default": "minus_one_to_one",
+                    "options": ["[-1, 1]", "[0, 1]"],
+                    "default": 0,
                 },
             ],
         },
@@ -56,6 +53,22 @@ OPERATIONS = {
             "function": arithmetic.accumulate_signal,
             "signal_count": 1,
             "parameters": [],
+        },
+    },
+    "Quantization": {
+        "Quantize by Bits": {
+            "function": quantization.quantize_by_bits,
+            "signal_count": 1,
+            "parameters": [
+                {"name": "bits", "label": "Bits", "type": "integer", "default": 3},
+            ],
+        },
+        "Quantize by Levels": {
+            "function": quantization.quantize_by_levels,
+            "signal_count": 1,
+            "parameters": [
+                {"name": "levels", "label": "Levels", "type": "integer", "default": 4},
+            ],
         },
     },
 }
