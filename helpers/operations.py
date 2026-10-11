@@ -3,7 +3,7 @@ Helpers for managing and applying signal operations.
 """
 
 import core.operations.arithmetic as arithmetic
-
+import core.operations.quantization as quantization
 import helpers.session as session
 
 OPERATIONS = {
@@ -11,6 +11,11 @@ OPERATIONS = {
         "Addition": {
             "function": arithmetic.add_signals,
             # Negative values mean "at least".
+            "signal_count": -2,
+            "parameters": [],
+        },
+        "Subtraction": {
+            "function": arithmetic.subtract_signals,
             "signal_count": -2,
             "parameters": [],
         },
@@ -24,6 +29,45 @@ OPERATIONS = {
                     "type": "float",
                     "default": 1.0,
                 },
+            ],
+        },
+        "Squaring": {
+            "function": arithmetic.square_signal,
+            "signal_count": 1,
+            "parameters": [],
+        },
+        "Normalization": {
+            "function": arithmetic.normalize_signal,
+            "signal_count": 1,
+            "parameters": [
+                {
+                    "name": "normalization_range",
+                    "label": "Normalization Range",
+                    "type": "select",
+                    "options": ["[-1, 1]", "[0, 1]"],
+                    "default": 0,
+                },
+            ],
+        },
+        "Accumulation": {
+            "function": arithmetic.accumulate_signal,
+            "signal_count": 1,
+            "parameters": [],
+        },
+    },
+    "Quantization": {
+        "Quantize by Bits": {
+            "function": quantization.quantize_by_bits,
+            "signal_count": 1,
+            "parameters": [
+                {"name": "bits", "label": "Bits", "type": "integer", "default": 3},
+            ],
+        },
+        "Quantize by Levels": {
+            "function": quantization.quantize_by_levels,
+            "signal_count": 1,
+            "parameters": [
+                {"name": "levels", "label": "Levels", "type": "integer", "default": 4},
             ],
         },
     },

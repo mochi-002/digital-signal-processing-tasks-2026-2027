@@ -34,5 +34,7 @@ if DEBUGGING_MODE:
     from ui.debug import render_debugger
 
     render_debugger()
+elif session.get_quantization_result is None:
+    pass
 else:
     render_signal(session.get_selected_signals())
