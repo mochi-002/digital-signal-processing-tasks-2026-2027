@@ -17,7 +17,7 @@ class Signal:
         samples,
         name=None,
         signal_type=None,
-        is_periodic=False,
+        is_periodic=None,
     ):
         self.name = name
         self.signal_type = signal_type
