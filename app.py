@@ -31,9 +31,9 @@ sidebar.render_sidebar()
 operations_menu.render_operations_menu()
 
 if DEBUGGING_MODE:
-    from ui.debug import render_debugger
+    from ui.debug import render_debuger
 
-    render_debugger()
+    render_debuger()
 elif session.get_quantization_result is None:
     pass
 else:

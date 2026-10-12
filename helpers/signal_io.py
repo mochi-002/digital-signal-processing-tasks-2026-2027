@@ -14,7 +14,7 @@ def read_signal(text, name=None):
         raise ValueError("Invalid signal file: missing header.")
 
     try:
-        signal_type = int(lines[0])
+        signal_type = "analog" if int(lines[0]) == 0 else "digital"
         periodic = int(lines[1])
         number_of_samples = int(lines[2])
     except ValueError:
@@ -50,7 +50,7 @@ def read_signal_from_file(file_path):
     with open(file_path, "r") as file:
         text = file.read()
 
-    name = file_path.split("/")[-1]
+    name = file_path.split("/")[-1].split(".")[0]
 
     return read_signal(text, name)
 
