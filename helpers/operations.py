@@ -41,7 +41,7 @@ OPERATIONS = {
             "signal_count": 1,
             "parameters": [
                 {
-                    "name": "normalization_range",
+                    "name": "type_of_normalization",
                     "label": "Normalization Range",
                     "type": "select",
                     "options": ["[-1, 1]", "[0, 1]"],
