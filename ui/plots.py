@@ -132,10 +132,15 @@ def render_multi_comparison(signals, representation):
 
     columns = 2 if representation == "Both" else 1
 
+    if columns == 2:
+        figsize = (14, 5 * len(signals))
+    else:
+        figsize = (14, 5 * len(signals))
+
     fig, axes = plt.subplots(
         len(signals),
         columns,
-        figsize=(14 if columns == 2 else 8, 5 * len(signals)),
+        figsize=figsize,
         squeeze=False,
     )
 

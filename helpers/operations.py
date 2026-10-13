@@ -41,7 +41,7 @@ OPERATIONS = {
             "signal_count": 1,
             "parameters": [
                 {
-                    "name": "normalization_range",
+                    "name": "type_of_normalization",
                     "label": "Normalization Range",
                     "type": "select",
                     "options": ["[-1, 1]", "[0, 1]"],
@@ -123,6 +123,13 @@ def apply_operation(menu, operation):
         return
 
     session.set_operation_error(None)
+
+    if isinstance(result, dict):
+        quantized = result["Quantized signal"]
+        name = session.add_signal(quantized.name, quantized, select=True)
+        session.set_quantization_result(name, result)
+        session.set_display_mode("Overlay")
+        return
 
     if not isinstance(result, list):
         result = [result]

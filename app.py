@@ -16,6 +16,8 @@ import streamlit as st
 import helpers.session as session
 import ui.operations_menu as operations_menu
 import ui.sidebar as sidebar
+import ui.quantization as quantization
+
 from ui.plots import render_signal
 
 DEBUGGING_MODE = False
@@ -31,10 +33,9 @@ sidebar.render_sidebar()
 operations_menu.render_operations_menu()
 
 if DEBUGGING_MODE:
-    from ui.debug import render_debugger
+    from ui.debug import render_debuger
 
-    render_debugger()
-elif session.get_quantization_result is None:
-    pass
+    render_debuger()
 else:
     render_signal(session.get_selected_signals())
+    quantization.render_quantization_table()
