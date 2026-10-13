@@ -38,8 +38,8 @@ def init_session_state():
     if "display_mode" not in st.session_state:
         st.session_state.display_mode = "Overlay"
 
-    if "quantization_result" not in st.session_state:
-        st.session_state.quantization_result = None
+    if "quantization_results" not in st.session_state:
+        st.session_state.quantization_results = {}
 
 
 # Getters
@@ -92,9 +92,14 @@ def get_display_mode():
     return st.session_state.display_mode
 
 
-def get_quantization_result():
-    """Return the last quantization result."""
-    return st.session_state.quantization_result
+def get_quantization_results():
+    """Return all quantization results, keyed by quantized signal name."""
+    return st.session_state.quantization_results
+
+
+def get_quantization_result(name):
+    """Return the quantization result of a signal, or None."""
+    return st.session_state.quantization_results.get(name)
 
 
 # Setters
@@ -128,9 +133,9 @@ def set_display_mode(mode):
     st.session_state.display_mode = mode
 
 
-def set_quantization_result(result):
-    """Store the last quantization result."""
-    st.session_state.quantization_result = result
+def set_quantization_result(name, result):
+    """Store the quantization result of a quantized signal."""
+    st.session_state.quantization_results[name] = result
 
 
 # Signal Management
@@ -160,6 +165,7 @@ def remove_signals(names):
     """Remove signals by name and unselect them."""
     for name in names:
         st.session_state.signals.pop(name, None)
+        st.session_state.quantization_results.pop(name, None)
 
     st.session_state.selected_signals = [
         name for name in st.session_state.selected_signals if name not in names

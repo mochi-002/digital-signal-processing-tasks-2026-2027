@@ -124,6 +124,13 @@ def apply_operation(menu, operation):
 
     session.set_operation_error(None)
 
+    if isinstance(result, dict):
+        quantized = result["Quantized signal"]
+        name = session.add_signal(quantized.name, quantized, select=True)
+        session.set_quantization_result(name, result)
+        session.set_display_mode("Overlay")
+        return
+
     if not isinstance(result, list):
         result = [result]
 

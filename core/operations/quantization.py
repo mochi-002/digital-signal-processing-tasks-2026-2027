@@ -83,8 +83,11 @@ def quantize_by_bits(signal, bits):
     bits = int(bits)
     if bits < 1:
         raise ValueError("Bits must be at least 1.")
-    return quantize_signal(signal, bits)
+    return quantize_signal(signal, n_b=bits)
 
 
 def quantize_by_levels(signal, levels):
-    return quantize_signal(signal, math.ceil(math.log2(levels)))
+    levels = int(levels)
+    if levels < 2:
+        raise ValueError("Levels must be at least 2.")
+    return quantize_signal(signal, L=levels)
