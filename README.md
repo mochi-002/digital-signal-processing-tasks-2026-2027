@@ -75,5 +75,5 @@ A passing test prints `<name> Test case passed successfully`. A failing one says
 | Task | Description | Status |
 |---|---|---|
 | 1 | Signal addition and multiplication by a constant | Done |
-| 2 | Subtraction, squaring, accumulation, normalization, quantization | In progress |
+| 2 | Subtraction, squaring, accumulation, normalization, quantization | Done |
 | 3 to 10 | | Pending |
