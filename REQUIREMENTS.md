@@ -48,7 +48,7 @@
 - [x] Team of 2 from the **same department and section**
 - [ ] Tracking progress on all 10 tasks to avoid late penalties
   - [x] Task no.1 - `10` Marks
-  - [ ] Task no.2 - `x` Marks
+  - [x] Task no.2 - `10` Marks
   - [ ] Task no.3 - `x` Marks
   - [ ] Task no.4 - `x` Marks
   - [ ] Task no.5 - `x` Marks
