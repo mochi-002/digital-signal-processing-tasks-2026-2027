@@ -9,7 +9,6 @@ def smoothing(signal: Signal, points: int):
     if points <= 0 or points > len(signal):
         raise ValueError("Invalid number of points.")
 
-    indices = signal.indices
     values = signal.amplitudes
 
     smoothed = []
@@ -19,7 +18,9 @@ def smoothing(signal: Signal, points: int):
         average = np.mean(window)
         smoothed.append(average)
 
-    samples = np.column_stack((indices[points - 1 :], np.round(smoothed, 3))).tolist()
+    samples = np.column_stack(
+        (signal.indices[: -(points - 1)], np.round(smoothed, 3))
+    ).tolist()
 
     return Signal(
         signal_type=False,
@@ -66,7 +67,7 @@ def second_derivative(signal: Signal):
         raise ValueError("Signal must be in time domain.")
 
     values = signal.amplitudes
-    result = values[2:] - (2 * values[1:-1]) + values[:-1]
+    result = values[2:] - (2 * values[1:-1]) + values[:-2]
     samples = np.column_stack((signal.indices[1:-1], result)).tolist()
 
     return Signal(
@@ -78,22 +79,42 @@ def second_derivative(signal: Signal):
 
 def shift_signal(signal: Signal, k: int, advance: bool = False):
     if advance:
-        shifted_indices = [i-k for i in signal.indices]
+        shifted_indices = [i - k for i in signal.indices]
     else:
-        shifted_indices = [i+k for i in signal.indices]
-    shifted_samples = signal.samples
+        shifted_indices = [i + k for i in signal.indices]
+    shifted_values = signal.amplitudes
 
-    return shifted_indices , shifted_samples
+    """
+    x(-500)  = 1001
+    x(500+500)
+    x(n+500)
+    indx     - [-500  , ...]
+    shif+500 - [-1000 , ...]
+    """
+
+    samples = np.column_stack((shifted_indices, shifted_values)).tolist()
+
+    return Signal(
+        samples=samples,
+        periodic=signal.periodic,
+        signal_type=False,
+    )
 
 
 def fold_signal(signal: Signal):
     if signal.signal_type:
         raise ValueError("Signal must be in time domain.")
-    
-    folded_signal = signal.samples[::-1]
+
+    folded_signal = signal.amplitudes[::-1]
     folded_indecies = [-i for i in signal.indices[::-1]]
 
-    return folded_indecies , folded_signal
+    samples = np.column_stack((folded_indecies, folded_signal)).tolist()
+    return Signal(
+        samples=samples,
+        periodic=signal.periodic,
+        signal_type=False,
+    )
+
 
 def remove_dc_component(signal: Signal):
     if signal.signal_type == True:
