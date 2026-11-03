@@ -1,4 +1,4 @@
-import core.signal as Signal
+from core.signal import Signal
 import numpy as np
 
 
