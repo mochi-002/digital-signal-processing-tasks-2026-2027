@@ -8,19 +8,72 @@ def smoothing(signal: Signal, points: int):
 
     if points <= 0 or points > len(signal):
         raise ValueError("Invalid number of points.")
-    pass
+
+    indices = signal.indices
+    values = signal.amplitudes
+
+    smoothed = []
+
+    for i in range(len(values) - points + 1):
+        window = values[i : i + points]
+        average = np.mean(window)
+        smoothed.append(average)
+
+    samples = np.column_stack((indices[points - 1 :], np.round(smoothed, 3))).tolist()
+
+    return Signal(
+        signal_type=False,
+        periodic=signal.periodic,
+        samples=samples,
+    )
+
+
+def sharping(signal: Signal):
+    return first_derivative(signal), second_derivative(signal)
 
 
 def first_derivative(signal: Signal):
+    """
+    First Derivative:
+        Y(n) = x(n) - x(n - 1)
+        - x(n)     : values[1:]
+        - x(n - 1) : vlaues[:-1]
+    """
     if signal.signal_type:
         raise ValueError("Signal must be in time domain.")
-    pass
+
+    values = signal.amplitudes
+    result = values[1:] - values[:-1]
+    samples = np.column_stack((signal.indices[1:], result)).tolist()
+
+    return Signal(
+        signal_type=False,
+        periodic=signal.periodic,
+        samples=samples,
+    )
 
 
 def second_derivative(signal: Signal):
+    """
+    Second Derivative:
+        Y(n)= x(n + 1) - 2x(n) + x(n - 1)
+        - x(n + 1) : values[2:]
+        - 2 * x(n) : 2 * values[1:-1]
+        - x(n - 1) : vlaues[:-1]
+    """
+
     if signal.signal_type:
         raise ValueError("Signal must be in time domain.")
-    pass
+
+    values = signal.amplitudes
+    result = values[2:] - (2 * values[1:-1]) + values[:-1]
+    samples = np.column_stack((signal.indices[1:-1], result)).tolist()
+
+    return Signal(
+        signal_type=False,
+        periodic=signal.periodic,
+        samples=samples,
+    )
 
 
 def shift_signal(signal: Signal, k: int, advance: bool = False):
