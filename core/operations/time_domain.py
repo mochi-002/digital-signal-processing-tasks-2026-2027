@@ -24,14 +24,23 @@ def second_derivative(signal: Signal):
 
 
 def shift_signal(signal: Signal, k: int, advance: bool = False):
-    pass
+    if advance:
+        shifted_indices = [i-k for i in signal.indices]
+    else:
+        shifted_indices = [i+k for i in signal.indices]
+    shifted_samples = signal.samples
+
+    return shifted_indices , shifted_samples
 
 
 def fold_signal(signal: Signal):
     if signal.signal_type:
         raise ValueError("Signal must be in time domain.")
-    pass
+    
+    folded_signal = signal.samples[::-1]
+    folded_indecies = [-i for i in signal.indices[::-1]]
 
+    return folded_indecies , folded_signal
 
 def remove_dc_component(signal: Signal):
     if signal.signal_type == True:
