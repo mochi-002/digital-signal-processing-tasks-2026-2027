@@ -107,12 +107,19 @@ def modify_signal_component(
                 sample[1] = amplitude
             if phase is not None:
                 sample[2] = phase
+            break
 
-            return Signal(
-                samples=samples,
-                periodic=spectrum.periodic,
-                signal_type=spectrum.signal_type,
-            )
+    opposite_frequency = (-frequency) % len(samples)
+    if opposite_frequency != frequency:
+        opposite = next(s for s in samples if s[0] == opposite_frequency)
+        opposite[1] = sample[1]
+        opposite[2] = -sample[2]
+
+    return Signal(
+        samples=samples,
+        periodic=spectrum.periodic,
+        signal_type=spectrum.signal_type,
+    )
 
 
 def get_dominant_frequencies(spectrum: Signal) -> list[int | float]:

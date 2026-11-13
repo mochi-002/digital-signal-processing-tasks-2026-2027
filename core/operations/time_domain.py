@@ -129,3 +129,35 @@ def remove_dc_component(signal: Signal):
         signal_type=signal.signal_type,
         periodic=signal.periodic,
     )
+
+
+def convolution(x: Signal, h: Signal):
+    """
+    Indices:
+        n_min = x_min + h_min
+        n_max = x_max + h_max
+
+    Amplitudes:
+        y[n] = sum_k x[k] * h[n - k]
+    """
+
+    N = len(x)
+    M = len(h)
+
+    start = x.indices[0] + h.indices[0]
+    end = x.indices[-1] + h.indices[-1]
+
+    indices = np.arange(start, end + 1).tolist()
+    result = [0] * (N + M - 1)
+
+    for n in range(N + M - 1):
+        for k in range(N):
+            if 0 <= n - k < M:
+                result[n] += x.amplitudes[k] * h.amplitudes[n - k]
+
+    samples = np.column_stack((indices, result)).tolist()
+    return Signal(
+        samples=samples,
+        signal_type=x.signal_type,
+        periodic=x.periodic,
+    )
