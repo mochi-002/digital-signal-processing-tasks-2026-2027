@@ -1,5 +1,3 @@
-from signal import signal
-
 from core.signal import Signal
 import numpy as np
 
