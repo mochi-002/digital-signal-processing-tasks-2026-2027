@@ -1,4 +1,5 @@
 """Session-state helpers: signal library, selection, flash messages."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -22,9 +23,9 @@ class Entry:
 
 def init_state():
     ss = st.session_state
-    ss.setdefault("signals", {})          # id -> Entry (insertion order = library order)
+    ss.setdefault("signals", {})  # id -> Entry (insertion order = library order)
     ss.setdefault("next_id", 1)
-    ss.setdefault("shown_ids", [])        # ids displayed in the viewer
+    ss.setdefault("shown_ids", [])  # ids displayed in the viewer
     ss.setdefault("pending_select", None)  # ids to select on next run
     ss.setdefault("flash", None)
     ss.setdefault("quant_result", None)
@@ -120,11 +121,14 @@ def safe(fn, *args, **kwargs):
         return f"Error: {exc}"
 
 
-def commit(items: list[tuple], fs: float | None = None) -> bool:
+def commit(
+    items: list[tuple], fs: float | None = None, show_count: int | None = None
+) -> bool:
     """
     Store results of an operation in the library.
     items: [(Signal | error-str | None, name), ...]
     The new signals become the only selected + displayed ones, so operations chain naturally.
+    show_count: if given, only the first show_count results are selected/displayed (the rest are just stored).
     """
     for result, _ in items:
         if isinstance(result, str):
@@ -135,21 +139,26 @@ def commit(items: list[tuple], fs: float | None = None) -> bool:
             return False
     entries = [add_signal(sig, name, fs) for sig, name in items]
     ids = [e.id for e in entries]
-    st.session_state.pending_select = ids
-    st.session_state.shown_ids = ids
+    keep = ids if show_count is None else ids[:show_count]
+    st.session_state.pending_select = keep
+    st.session_state.shown_ids = keep
     flash("success", "Added to library: " + ", ".join(e.name for e in entries))
     st.rerun()
     return True
 
 
-def get_inputs(domain: str, min_n: int = 1, max_n: int | None = 1) -> list[Entry] | None:
+def get_inputs(
+    domain: str, min_n: int = 1, max_n: int | None = 1
+) -> list[Entry] | None:
     """Selected signals if they satisfy domain/count; otherwise show a hint and return None."""
     want_freq = domain == "freq"
     label = "frequency-domain" if want_freq else "time-domain"
     sel = selected_entries()
     bad = [e.name for e in sel if e.is_freq != want_freq]
     if bad:
-        st.warning(f"This operation needs {label} signals. Not {label}: {', '.join(bad)}.")
+        st.warning(
+            f"This operation needs {label} signals. Not {label}: {', '.join(bad)}."
+        )
         return None
     if len(sel) < min_n or (max_n is not None and len(sel) > max_n):
         if max_n == min_n:
@@ -158,6 +167,8 @@ def get_inputs(domain: str, min_n: int = 1, max_n: int | None = 1) -> list[Entry
             need = f"at least {min_n}"
         else:
             need = f"{min_n} to {max_n}"
-        st.info(f"Select {need} {label} signal(s) in the sidebar ({len(sel)} selected).")
+        st.info(
+            f"Select {need} {label} signal(s) in the sidebar ({len(sel)} selected)."
+        )
         return None
     return sel

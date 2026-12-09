@@ -1,6 +1,7 @@
 import streamlit as st
 
 from core.operations import time_domain as td
+from ui.panels import fir_filter
 from ui.state import commit, get_inputs, safe
 
 OPS = [
@@ -11,6 +12,7 @@ OPS = [
     "Fold, then delay / advance",
     "Remove DC component",
     "Convolution (two signals)",
+    "Filtering (FIR window method)",
 ]
 
 
@@ -21,9 +23,15 @@ def _load_convolve():
     Adjust this one function if you name/place it differently.
     """
     try:
-        from core.operations.time_domain import convolution
+        from core.operations.convolution import convolve
 
-        return convolution
+        return convolve
+    except ImportError:
+        pass
+    try:
+        from core.operations.time_domain import convolve
+
+        return convolve
     except ImportError:
         return None
 
@@ -38,8 +46,14 @@ def _shift_controls():
 def render():
     op = st.selectbox("Operation", OPS, key="td_op")
     is_conv = op == OPS[6]
-    n_in = 2 if is_conv else 1
-    inputs = get_inputs("time", n_in, n_in)
+    is_fir = op == OPS[7]
+    if is_fir:
+        inputs = (
+            []
+        )  # specs only; the signal to filter (optional) is chosen inside the filter panel
+    else:
+        n_in = 2 if is_conv else 1
+        inputs = get_inputs("time", n_in, n_in)
     e = inputs[0] if inputs else None
 
     if is_conv and inputs:
@@ -65,10 +79,17 @@ def render():
         )
     elif op in (OPS[2], OPS[4]):
         extra = _shift_controls()
+    elif op == OPS[7]:
+        extra = fir_filter.controls()
+        fir_filter.show_download()
 
     if not st.button(
         "Apply operation", type="primary", disabled=inputs is None, key="td_run"
     ):
+        return
+
+    if is_fir:
+        fir_filter.apply(extra, _load_convolve())
         return
 
     sig, name = e.signal, e.name
